@@ -38,29 +38,29 @@ export const TargetPanel: React.FC<TargetPanelProps> = ({ equipment, mappings, s
 
   return (
     <div className="panel panel-target overflow-y-auto">
-      <h2 className="text-xl font-bold mb-4">CxAlloy Targets</h2>
+      <h2 className="text-xl font-bold mb-4 text-white">CxAlloy Targets</h2>
       <div className="space-y-3">
         {targets.map(target => {
           const mappedEqId = Object.entries(mappings).find(([, tId]) => tId === target.id)?.[0];
           return (
             <div key={target.id} className={`rounded-lg p-4 border flex items-center justify-between ${mappedEqId ? 'border-green-500 bg-green-50' : 'border-panelBorder bg-panelBg'}`}>
               <div>
-                <div className="font-semibold text-lg flex items-center gap-2 text-gray-900">
+                <div className={`font-semibold text-lg flex items-center gap-2 ${mappedEqId ? 'text-gray-900' : 'text-white'}`}>
                   {target.name}
                   <span className="text-xs bg-blue-100 text-blue-800 rounded px-2 py-0.5 ml-2 font-medium">{target.type}</span>
                   {mappedEqId && <CheckCircle className="text-green-600 w-5 h-5" />}
                 </div>
-                <div className="text-xs bg-gray-100 text-gray-800 rounded px-2 py-0.5 inline-block font-medium">ID: {target.id}</div>
+                <div className={`text-xs rounded px-2 py-0.5 inline-block font-medium ${mappedEqId ? 'bg-gray-100 text-gray-800' : 'bg-gray-700 text-gray-200'}`}>ID: {target.id}</div>
               </div>
               <div className="flex flex-col items-end gap-2">
                 {mappedEqId ? (
                   <>
                     <span className="text-xs bg-green-100 text-green-800 rounded px-2 py-0.5 font-medium">Mapped to: {equipment.find(eq => eq.id === mappedEqId)?.name}</span>
-                    <button className="text-xs text-red-600 hover:text-red-700 flex items-center gap-1 font-medium" onClick={() => unmap(mappedEqId)}><Trash2 className="w-4 h-4" />Unmap</button>
+                    <button className="text-xs text-red-400 hover:text-red-300 flex items-center gap-1 font-medium" onClick={() => unmap(mappedEqId)}><Trash2 className="w-4 h-4" />Unmap</button>
                   </>
                 ) : (
                   <button
-                    className={`text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded flex items-center gap-1 font-medium hover:bg-blue-200 transition-colors ${!selectedEquipment ? 'opacity-50 cursor-not-allowed' : ''}`}
+                    className={`text-xs bg-blue-600 text-white px-2 py-1 rounded flex items-center gap-1 font-medium hover:bg-blue-700 transition-colors ${!selectedEquipment ? 'opacity-50 cursor-not-allowed' : ''}`}
                     disabled={!selectedEquipment}
                     onClick={() => selectedEquipment && handleMap(selectedEquipment, target.id)}
                   >
